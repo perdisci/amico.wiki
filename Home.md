@@ -1,3 +1,5 @@
+## Overview ##
+
 **AMICO** is a malware download classification tool that can be deployed in large networks. It reconstructs Windows PE files from the network traffic and determines if they are malicious or not based on their _provenance information_.
 
 To classify a PE file download event, AMICO looks at **who** is downloading **what** and from **where**, rather than analyzing the content of the downloaded files.
@@ -10,13 +12,12 @@ If you are deploying AMICO in a large _university-like campus network_ and would
 
 You can also visit our [AMICO-Security Blog](http://amico-security.blogspot.com/).
 
-
-**SETUP AND DEPLOYMENT**:
+## SETUP AND DEPLOYMENT ##
 Please refer to our project's Wiki for detailed information about system requirements, 
 setup, and deployment guidelines.
 
 
-**LICENSING**:
+## LICENSING ##
 The code under the "master" branch is released under BSD license. Please refer to the COPYING file under the master branch fore details.
 
 Notice that code in other directories, such as "tags/amico-1.0" and "branches/experimental", is currently released under GNU GPL.
