@@ -1,3 +1,5 @@
+![AMICO System Overview](https://github.com/perdisci/amico/blob/wiki/system_overview.png)
+
 ## Overview of AMICO's Code ##
 
 AMICO's code is currently in 2 directories.
