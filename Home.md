@@ -12,7 +12,8 @@ You can also visit our [AMICO-Security Blog](http://amico-security.blogspot.com/
 
 
 **News**:
-
+  * [03/27/2015] All code in the master branch has been released under BSD license.
+  * [03/27/2015] Moved all project files from GoogleCode to GitHub.
   * [01/14/2015] Added some documentation about [syslog reports format](https://code.google.com/p/amico/wiki/SyslogReports).
   * [11/20/2014] Added experimental code for supporting file formats other than Windows PE (see svn/branches/experimental). We can currently extract most JAR, APK, DMG, ZIP, RAR, PDF files, and even some Microsoft Office documents. _Limitations_: the feature extraction and provenance classifier currently treat all file types the same way; we are performing more research to see if the behavior-based detection approach used by AMICO can still work well even with non-executable files.
   * [11/08/2014] We have created the [AMICO-Security Blog](http://amico-security.blogspot.com/), where we discuss malware campaign discoveries and other related topics.
