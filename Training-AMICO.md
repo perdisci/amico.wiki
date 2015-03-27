@@ -1,4 +1,4 @@
-**Steps for training the classifier:**
+**Steps for training the provenance classifier:**
 
 First, notice that **AMICO ships with a default provenance classifier**. This means that you can immediately start using AMICO.
 
