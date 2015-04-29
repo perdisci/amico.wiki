@@ -17,6 +17,7 @@ subprocess.call("""
 `
 
 Other file types can be captured by enabling different flags. See `./file_dump -h` for details:
+
 `         
 -J : extract JAR/APK files
 -E : extract ELF files
