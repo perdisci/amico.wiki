@@ -28,4 +28,10 @@ Other file types can be captured by enabling different flags. See `./file_dump -
 -M : extract MS DOC files
 `
 
+Also, you will need to change the `amico_scripts/config.py` file, by modifying the `capture_file_types` parameter. For example, the following will enable the capturing and classification of four different file types. 
 
+`
+capture_file_types = ["EXE", "APK", "JAR", "DMG"]
+`
+
+See `extract_file.py` for available file types.
