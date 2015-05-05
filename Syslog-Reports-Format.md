@@ -18,6 +18,17 @@ corrupt: False,
 amico_score: MALWARE#0.833#0.4
 ```
 
+For the code in the `experimental` branch, we have added a `file_type` field between `corrupt` and `amico_score`. For example:
+```
+...
+file_size: 548600, 
+av_labels: 9, 
+corrupt: False,
+file_type: EXE 
+amico_score: MALWARE#0.833#0.4
+```
+
+
 Here is an explanation of the non-obvious fields:
 
   * `av_labels`: if `None` it means that the file hash was not "known" to VirusTotal at the time of download. Otherwise, it reports the number of AV labels found on VirusTotal.
