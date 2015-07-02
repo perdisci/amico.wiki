@@ -1,4 +1,12 @@
-AMICO logs its detection results both to a database and via syslog. Here we describe the format of the log entries in syslog:
+AMICO logs its detection results both to a database and via `syslog`. AMICO's syslog output can be saved both locally and remotely. For example, you should see AMICO's alerts in your local `/var/log/syslog` file. In addition, `syslog` can be configured to ship a copy of AMICO's logs to a remote server. For example, you could add something like this to your `/etc/rsyslog.conf` (where `10.10.10.10` is just an example server IP address):
+```
+# AMICO - Logging download events to remote SIEM
+user.warning                    @10.10.10.10
+```
+Once you configure your server's `syslog` to accept logs from the box where AMICO is running, you should be all set (notice that the configuration of `syslog` is _system dependent_ and is completely separate from AMICO; you should refer to your system's documentation for details).
+
+
+Below we describe the format of the log entries in syslog:
 
 Example syslog entry:
 ```
