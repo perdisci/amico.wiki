@@ -1,4 +1,4 @@
-AMICO logs its detection results both to a database and via `syslog`. AMICO's syslog output can be saved both locally and remotely. For example, you should see AMICO's alerts in your local `/var/log/syslog` file. In addition, `syslog` can be configured to ship a copy of AMICO's logs to a remote server. For example, you could add something like this to your `/etc/rsyslog.conf` (where `10.10.10.10` is just an example server IP address):
+AMICO logs its detection results both to a [database](https://github.com/perdisci/amico/wiki/Useful-DB-Queries) and via `syslog`. AMICO's syslog output can be saved both locally and remotely. For example, you should see AMICO's alerts in your local `/var/log/syslog` file. In addition, `syslog` can be configured to ship a copy of AMICO's logs to a remote server. For example, you could add something like this to your [`/etc/rsyslog.conf`](http://man7.org/linux/man-pages/man5/rsyslog.conf.5.html) (where `10.10.10.10` is just an example server IP address):
 ```
 # AMICO - Logging download events to remote SIEM
 user.warning                    @10.10.10.10
