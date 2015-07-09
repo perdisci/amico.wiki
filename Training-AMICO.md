@@ -10,10 +10,11 @@ At the same time, once you have collected a good number of labeled download even
   1. Set the `training_start_date` and `training_days` parameters in `training_config.py`.
   1. Make sure you have enough training data.
   * We recommend collecting a sizable number of **labeled download events** before performing the training of the classifier (we automatically query VirusTotal to collect some ground truth). For example, we trained our classifier after collecting approximately 16,000 benign and 1,300 malware download instances. Until you collect enough samples, it may be better to use the default classifier model that comes with our current release of AMICO.
-    * The `training_start_date` and `training_days` in the `training_config.py` essentially allow you to select the training samples from the download history database.
+   
+* The `training_start_date` and `training_days` in the `training_config.py` essentially allow you to select the training samples from the download history database.
     * Notice that it is also advisable to have a _bootstrapping_ period of time before the `training_start_date`. The download instances collected during this bootstrapping period will be leveraged to computed the features for the actual training samples (please refer to our [ESORICS 2013 paper](http://www.perdisci.com/publications/publication-files/amico.pdf) for more information).
 
-> You can use the following to get a count of malware and benign download examples with the current training parameters and data.
+You can use the following to get a count of malware and benign download examples with the current training parameters and data.
 ```
    $ python trainer.py -c
 ```
@@ -24,7 +25,7 @@ At the same time, once you have collected a good number of labeled download even
    # malware dumps 101
 ```
 
-> Notice that the `malware dumps` number is based on the ground truth provided by VirusTotal (for the "trusted" AV scanners). This number will not include samples that are "unknown" to VirusTotal, or that have too few AV labels assigned to them.
+Notice that the `malware dumps` number is based on the ground truth provided by VirusTotal (for the "trusted" AV scanners). This number will not include samples that are "unknown" to VirusTotal, or that have too few AV labels assigned to them.
 
   1. Once you have enough training data, please run the following to generate a classifier model:
 ```
@@ -35,5 +36,5 @@ At the same time, once you have collected a good number of labeled download even
       New model trained: models/Apr08_14_003929.model
       Log file: logs/training/Apr08_14_003929.log
 ```
-> > The file paths of the newly trained model and the related Weka log file are output by the script.
+The file paths of the newly trained model and the related Weka log file are output by the script.
   1. To start using the new model for classification, change the `model_file` parameter in `config.py` to the newly trained model's file path.
