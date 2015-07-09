@@ -1,7 +1,7 @@
 In this page, we briefly describe how the `pe_dump` process works, and list its command list options.
 
 # Intro #
-`pe_dump` is the component of AMICO that performs HTTP flow reconstruction and extract PE files from network traffic.
+`pe_dump` is the component of AMICO that performs HTTP flow reconstruction and extract PE files from network traffic. Notice that by default `pe_dump` will ignore any file larger than 2MB. This can be changed using the `-K` command line option (see below).
 
 
 # Command Line Options #
