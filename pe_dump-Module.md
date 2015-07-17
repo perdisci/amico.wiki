@@ -1,4 +1,6 @@
-In this page, we briefly describe how the `pe_dump` process works, and list its command list options.
+In this page, we briefly describe how the `pe_dump` module works, and list its command list options. 
+
+Notice that in the [experimental branch](https://github.com/perdisci/amico/tree/experimental) we added an improved version of this module, called `file_dump`, which allows for capturing other file types besides Windows PE files, including APKs, DMGs, JARs, etc.
 
 # Intro #
 `pe_dump` is the component of AMICO that performs HTTP flow reconstruction and extract PE files from network traffic. Notice that by default `pe_dump` will ignore any file larger than 2MB. This can be changed using the `-K` command line option (see below).
@@ -23,12 +25,24 @@ Usage: ./pe_dump [-i NIC] [-r pcap_file] [-A] -d dump_dir [-f "pcap_filter"] [-L
 
 ```
 
+The more generic `file_dump` module (in the experimental branch) adds the following options, in addition to the ones outlined above:
+
+```        
+-J : extract JAR/APK files
+-E : extract ELF files
+-G : extract DMG files
+-Z : extract ZIP files
+-R : extract RAR files
+-P : extract PDF files
+-M : extract MS DOC files
+```
+
 
 # Signals #
 
 **SIGUSR1**
 
-`SIGUSR1` causes pe\_dump to print a number of statistics regarding the packets received, packets lost, cumulative number of tracked TCP flows, number of PE flows observed, etc.
+`SIGUSR1` causes `pe_dump` and `file_dump` to print a number of statistics regarding the packets received, packets lost, cumulative number of tracked TCP flows, number of PE flows observed, etc.
 
 The output should look something like this:
 
@@ -46,13 +60,13 @@ The output should look something like this:
 
 **SIGUSR2**
 
-`SIGUSR2` causes pe\_dump to evict stale TCP flows from its LRU cache. All entries with a TTL > MAX\_LRUC\_TTL will be evicted from the cache. If an evicted TCP flow appeared to contain a PE file, the file will be dumped on disk.
+`SIGUSR2` causes `pe_dump` and `file_dump` to evict stale TCP flows from the LRU cache. All entries with a `TTL > MAX_LRUC_TTL` will be evicted from the cache. If an evicted TCP flow appeared to contain a PE file, the file will be dumped on disk.
 
 The output should look something like this:
 
 ```
 ----------------------------------
-LRU cache size (before celaning) = 29968
+LRU cache size (before cleaning) = 29968
 LRU cache size (after cleaning) = 3060
 ----------------------------------
 ```
