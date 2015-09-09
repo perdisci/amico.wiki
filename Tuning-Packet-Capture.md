@@ -1,7 +1,7 @@
 These are the steps we use to tune the system for better packet capture, which in our experience dramatically decrease packet loss (using this [example deployment](https://github.com/perdisci/amico/wiki/Deployment-Example), we are able to significantly lower packet loss for traffic between 3.5Gbps to 4.5Gbps without using PF\_RING).
 
 
-# Steps #
+# Optimization Steps #
 
 Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 CPU cores):
   * Turn network offloading off. You can use our script [turn\_offload\_off.sh](https://github.com/perdisci/amico/tree/master/utils) (see also [Wireshark Capture Setup](http://wiki.wireshark.org/CaptureSetup/Offloading))
