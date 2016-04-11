@@ -14,6 +14,13 @@ The following packages and libraries are needed for all modules to work properly
   * Weka (available from http://www.cs.waikato.ac.nz/ml/weka/downloading.html)
   * dig - DNS lookup utility (this should be installed by default, but it's better to double check)
 
+```#!/bin/bash
+sudo apt-get update
+sudo apt-get -y install libpcap-dev libbind-dev ethtool python-psycopg2 python-socksipy python-simplejson python-numpy default-jre postgresql postgresql-contrib unzip
+wget http://prdownloads.sourceforge.net/weka/weka-3-6-13.zip
+unzip weka-3-6-13.zip
+```
+
 For **RedHat** users (based on feedback from Jesse Bowling):
 
 it seems that installing `python-socksipy` may be problematic for some versions of RH Linux. If that's the case, you can use the following workaround:
