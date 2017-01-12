@@ -35,3 +35,9 @@ capture_file_types = ["EXE", "APK", "JAR", "DMG"]
 ```
 
 See `extract_file.py` for available file types.
+
+To enable the submission to VirusTotal.com of files of type other than EXE, you will need to add something like this to the `amico_scripts/config.py` file:
+
+```
+vt_submissions_ext = ["EXE", "APK", "JAR", "DMG"]
+```
