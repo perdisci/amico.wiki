@@ -13,6 +13,17 @@ Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 
 (**NEW_INFO**) 
 [PF_RING packages](http://packages.ntop.org/) are now available. We have been successfully using PF_RING 6.5.0 with the 1Gbps [igb ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
 
+Steps:
+1. Install PF_RING package
+2. Install Intel ZC driver
+3. Load driver (e.g., modify [this script](https://github.com/perdisci/amico/blob/master/utils/pfring_modified_load_driver.sh) to fit your installation paths, etc.)
+4. [Turn offload off](https://github.com/perdisci/amico/blob/master/utils/turn_offload_off.sh) on all interfaces you use for sniffing
+5. [Set IRQ affinity](https://github.com/perdisci/amico/blob/master/utils/set_nic_irq_smp_affinity.sh) for all your sniffing interfaces (you will need to find the IRQ number for each of your interfaces, and modify the example script)
+6. Start `file_dump` (or `pe_dump`) sniffing/file-reconstruction 
+7. [Set CPU affinity](https://github.com/perdisci/amico/blob/master/utils/set_filedump_cpu_affinity.sh) for the `file_dump` processes 
+
+
+
 With `PF_RING` it should be possible to use one 10Gbps interface, and create virtual (sub) interfaces on which to attach your multiple instances of `pe_dump`. This can be done using `PF_RING`'s [zbalance\_ipc](http://www.ntop.org/pf_ring/how-to-promote-scalability-with-pf_ring-zc-and-n2disk/) (we have not tested this...)
 
 This page explains how to load-balance traffic among multiple interfaces: [zbalance\_ipc](http://www.ntop.org/pf_ring/best-practices-for-using-bro_ids-with-pf_ring-zc-reliably/)
