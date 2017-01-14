@@ -10,6 +10,10 @@ Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 
 
 # PF\_RING #
 
-If you want to try PF\_RING, you could follow our  [quick guidelines](https://github.com/perdisci/amico/tree/master/external_libs). However, notice that we found that there seems to be a serious bug in PF\_RING-6.0.1 and/or the modified Intel igb driver that comes with it. This may cause rare but annoying kernel panic events (it occurred with Kernel version: Linux 3.2.0-4-amd64 #1 SMP Debian 3.2.60-1+deb7u3 x86\_64 GNU/Linux)
+(**OUTDATE_INFO**) If you want to try PF\_RING, you could follow our  [quick guidelines](https://github.com/perdisci/amico/tree/master/external_libs). However, notice that we found that there seems to be a serious bug in PF\_RING-6.0.1 and/or the modified Intel igb driver that comes with it. This may cause rare but annoying kernel panic events (it occurred with Kernel version: Linux 3.2.0-4-amd64 #1 SMP Debian 3.2.60-1+deb7u3 x86\_64 GNU/Linux)
+
+[PF_RING packages](http://packages.ntop.org/) are now available. We have been successfully using PF_RING 6.5.0 with the 1Gbps [igb ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
 
 With `PF_RING` it should be possible to use one 10Gbps interface, and create virtual (sub) interfaces on which to attach your multiple instances of `pe_dump`. This can be done using `PF_RING`'s [zbalance\_ipc](http://www.ntop.org/pf_ring/how-to-promote-scalability-with-pf_ring-zc-and-n2disk/) (we have not tested this...)
+
+This page explains how to load-balance traffic among multiple interfaces: [zbalance\_ipc](http://www.ntop.org/pf_ring/best-practices-for-using-bro_ids-with-pf_ring-zc-reliably/)
