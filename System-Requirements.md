@@ -10,8 +10,8 @@ The following packages and libraries are needed for all modules to work properly
   * python-socksipy
   * python-simplejson
   * python-numpy
-  * python-pandas
-  * sun-java6-jre (or later; needed to run the Weka-based provenance classifier)
+  * python-pandas (use pip to upgrade to the latest available version)
+  * sun-java6-jre (or later; needed to run the Weka-based provenance classifier; openjdk-7-jre also works)
   * Weka (available from http://www.cs.waikato.ac.nz/ml/weka/downloading.html)
   * dig - DNS lookup utility (this should be installed by default, but it's better to double check)
 
