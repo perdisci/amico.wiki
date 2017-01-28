@@ -5,7 +5,7 @@ These are the steps we use to tune the system for better packet capture, which i
 
 Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 CPU cores):
   * Turn network offloading off. You can use our script [turn\_offload\_off.sh](https://github.com/perdisci/amico/tree/master/utils) (see also [Wireshark Capture Setup](http://wiki.wireshark.org/CaptureSetup/Offloading))
-  * Set IRQ affinity for each of your NICs and possible Rx queues per NIC. You can use [set\_nic\_irq\_smp\_affinity\_multiqueue.sh](https://github.com/perdisci/amico/tree/master/utils)
+  * Set IRQ affinity for each of your NICs and possible Rx queues per NIC. You can use [set\_nic\_irq\_smp\_affinity.sh](https://github.com/perdisci/amico/tree/master/utils)
   * Pin each `file_dump` process to a different CPU. For this you can use [set\_cpu\_affinity.sh](https://github.com/perdisci/amico/tree/master/utils)
 
 # PF\_RING #
@@ -13,7 +13,7 @@ Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 
 (**NEW_INFO**) 
 [PF_RING packages](http://packages.ntop.org/) are now available. We have been successfully using PF_RING 6.5.0 with the 1Gbps [igb ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
 
-Steps:
+Steps (check also our [blog entry](https://amico-security.blogspot.com/2017/01/installing-pfring.html)):
 
 1. Install [PF_RING package](http://packages.ntop.org/)
 2. Install [Intel ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
