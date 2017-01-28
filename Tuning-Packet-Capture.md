@@ -4,25 +4,25 @@ These are the steps we use to tune the system for better packet capture, which i
 # Optimization Steps #
 
 Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 CPU cores):
-  * Turn network offloading off. You can use our script [turn\_offload\_off.sh](https://github.com/perdisci/amico/tree/master/utils) (see also [Wireshark Capture Setup](http://wiki.wireshark.org/CaptureSetup/Offloading))
-  * Set IRQ affinity for each of your NICs and possible Rx queues per NIC. You can use [set\_nic\_irq\_smp\_affinity.sh](https://github.com/perdisci/amico/tree/master/utils)
-  * Pin each `file_dump` process to a different CPU. For this you can use [set\_cpu\_affinity.sh](https://github.com/perdisci/amico/tree/master/utils)
+  * Turn network offloading off. You can use our script [turn\_offload\_off.sh](https://github.com/perdisci/amico/tree/older_code/utils) (see also [Wireshark Capture Setup](http://wiki.wireshark.org/CaptureSetup/Offloading))
+  * Set IRQ affinity for each of your NICs and possible Rx queues per NIC. You can use [set\_nic\_irq\_smp\_affinity.sh](https://github.com/perdisci/amico/tree/older_code/utils)
+  * Pin each `file_dump` process to a different CPU. For this you can use [set\_cpu\_affinity.sh](https://github.com/perdisci/amico/tree/older_code/utils)
 
 # PF\_RING #
 
 (**NEW_INFO**) 
-[PF_RING packages](http://packages.ntop.org/) are now available. We have been successfully using PF_RING 6.5.0 with the 1Gbps [igb ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
+[PF_RING packages](http://packages.ntop.org/) are now available. We have been successfully using PF_RING 6.5.0 with the 1Gbps [igb ZC driver](https://github.com/brammittendorff/PF_RING/tree/older_code/drivers/ZC/intel)
 
 Steps (check also our [blog entry](https://amico-security.blogspot.com/2017/01/installing-pfring.html)):
 
 1. Install [PF_RING package](http://packages.ntop.org/)
-2. Install [Intel ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
-3. Load driver (e.g., modify [this script](https://github.com/perdisci/amico/blob/master/utils/pfring_modified_load_driver.sh) to fit your installation paths, etc.)
-4. [Turn offload off](https://github.com/perdisci/amico/blob/master/utils/turn_offload_off.sh) on all interfaces you use for sniffing
-5. [Set IRQ affinity](https://github.com/perdisci/amico/blob/master/utils/set_nic_irq_smp_affinity.sh) for all your sniffing interfaces (you will need to find the IRQ number for each of your interfaces, and modify the example script)
+2. Install [Intel ZC driver](https://github.com/brammittendorff/PF_RING/tree/older_code/drivers/ZC/intel)
+3. Load driver (e.g., modify [this script](https://github.com/perdisci/amico/blob/older_code/utils/pfring_modified_load_driver.sh) to fit your installation paths, etc.)
+4. [Turn offload off](https://github.com/perdisci/amico/blob/older_code/utils/turn_offload_off.sh) on all interfaces you use for sniffing
+5. [Set IRQ affinity](https://github.com/perdisci/amico/blob/older_code/utils/set_nic_irq_smp_affinity.sh) for all your sniffing interfaces (you will need to find the IRQ number for each of your interfaces, and modify the example script)
 6. Compile `file_dump` with the PF_RING-aware libpcap library included in the [PF_RING package](http://packages.ntop.org/) (make sure the `-L` parameter in the [Makefile](https://github.com/perdisci/amico/blob/experimental/pe_dump/Makefile.pfring) points to the dir where the PF_RING-aware libpcap is located)
 7. Start a `file_dump` sniffing/file-reconstruction process (see [instructions](https://github.com/perdisci/amico/wiki/pe_dump-Module)) on each of the sniffing interfaces
-8. [Set CPU affinity](https://github.com/perdisci/amico/blob/master/utils/set_filedump_cpu_affinity.sh) for the `file_dump` processes 
+8. [Set CPU affinity](https://github.com/perdisci/amico/blob/older_code/utils/set_filedump_cpu_affinity.sh) for the `file_dump` processes 
 
 
 
@@ -32,4 +32,4 @@ This page explains how to load-balance traffic among multiple interfaces: [zbala
 
 
 (**OUTDATE_INFO**) 
-If you want to try PF\_RING, you could follow our  [quick guidelines](https://github.com/perdisci/amico/tree/master/external_libs). However, notice that we found that there seems to be a serious bug in PF\_RING-6.0.1 and/or the modified Intel igb driver that comes with it. This may cause rare but annoying kernel panic events (it occurred with Kernel version: Linux 3.2.0-4-amd64 #1 SMP Debian 3.2.60-1+deb7u3 x86\_64 GNU/Linux)
+If you want to try PF\_RING, you could follow our  [quick guidelines](https://github.com/perdisci/amico/tree/older_code/external_libs). However, notice that we found that there seems to be a serious bug in PF\_RING-6.0.1 and/or the modified Intel igb driver that comes with it. This may cause rare but annoying kernel panic events (it occurred with Kernel version: Linux 3.2.0-4-amd64 #1 SMP Debian 3.2.60-1+deb7u3 x86\_64 GNU/Linux)
