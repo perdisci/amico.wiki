@@ -6,7 +6,7 @@ To classify a file download event, AMICO looks at **who** is downloading **what*
 
 For more technical information, please refer to this [ESORICS 2013 research paper](http://www.perdisci.com/publications/publication-files/amico.pdf)
 
-The latest code, which reconstructs and classifies file dumps other than Windows PE executables, use the code in the `dev` branch.
+**Code**: The latest code, which reconstructs and classifies file dumps other than Windows PE executables, use the code in the `dev` branch.
 
 For more information on how to use and deploy AMICO, please go through the Wiki pages. This is an initial release of the system and we will keep refining the code and documentation. Please open a new Issue if you experience any problems.
 
