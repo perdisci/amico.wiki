@@ -6,7 +6,7 @@ These are the steps we use to tune the system for better packet capture, which i
 Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 CPU cores):
   * Turn network offloading off. You can use our script [turn\_offload\_off.sh](https://github.com/perdisci/amico/tree/master/utils) (see also [Wireshark Capture Setup](http://wiki.wireshark.org/CaptureSetup/Offloading))
   * Set IRQ affinity for each of your NICs and possible Rx queues per NIC. You can use [set\_nic\_irq\_smp\_affinity\_multiqueue.sh](https://github.com/perdisci/amico/tree/master/utils)
-  * Pin each `pe_dump` process to a different CPU. For this you can use [set\_pedump\_cpu\_affinity.sh](https://github.com/perdisci/amico/tree/master/utils)
+  * Pin each `file_dump` process to a different CPU. For this you can use [set\_cpu\_affinity.sh](https://github.com/perdisci/amico/tree/master/utils)
 
 # PF\_RING #
 
@@ -26,7 +26,7 @@ Steps:
 
 
 
-With `PF_RING` it should be possible to use one 10Gbps interface, and create virtual (sub) interfaces on which to attach your multiple instances of `pe_dump`. This can be done using `PF_RING`'s [zbalance\_ipc](http://www.ntop.org/pf_ring/how-to-promote-scalability-with-pf_ring-zc-and-n2disk/) (we have not tested this...)
+With `PF_RING` it should be possible to use one 10Gbps interface, and create virtual (sub) interfaces on which to attach your multiple instances of `file_dump`. This can be done using `PF_RING`'s [zbalance\_ipc](http://www.ntop.org/pf_ring/how-to-promote-scalability-with-pf_ring-zc-and-n2disk/) (we have not tested this...)
 
 This page explains how to load-balance traffic among multiple interfaces: [zbalance\_ipc](http://www.ntop.org/pf_ring/best-practices-for-using-bro_ids-with-pf_ring-zc-reliably/)
 
