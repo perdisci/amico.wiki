@@ -6,7 +6,7 @@ To classify a file download event, AMICO looks at **who** is downloading **what*
 
 For more technical information, please refer to this [ESORICS 2013 research paper](http://www.perdisci.com/publications/publication-files/amico.pdf)
 
-**Code**: The latest code, which reconstructs and classifies file dumps other than Windows PE executables, is in the `dev` branch (the `master` branch contains the original code dedicated to reconstructing only Windows PE files).
+**Code**: The latest code, which reconstructs and classifies file dumps other than Windows PE executables, is in the `dev` branch (the `older_code` branch contains the original code dedicated to reconstructing only Windows PE files).
 
 For more information on how to use and deploy AMICO, please go through the Wiki pages. This is an initial release of the system and we will keep refining the code and documentation. Please open a new Issue if you experience any problems.
 
@@ -20,7 +20,7 @@ setup, and deployment guidelines.
 
 
 ## LICENSING ##
-The code under the "master" branch is released under BSD license. Please refer to the COPYING file under the master branch fore details.
+The code under the "older_code" branch is released under BSD license. Please refer to the COPYING file under that branch fore details.
 
 Notice that code in other directories, such as "tags/amico-1.0" and "branches/experimental", is currently released under GNU GPL.
 
