@@ -18,8 +18,8 @@ Steps (check also our [blog entry](https://amico-security.blogspot.com/2017/01/i
 1. Install [PF_RING package](http://packages.ntop.org/)
 2. Install [Intel ZC driver](https://github.com/brammittendorff/PF_RING/tree/master/drivers/ZC/intel)
 3. Load driver (e.g., modify [this script](https://github.com/perdisci/amico/blob/older_code/utils/pfring_modified_load_driver.sh) to fit your installation paths, etc.)
-4. [Turn offload off](https://github.com/perdisci/amico/blob/dev/util/turn_offload_off.sh) on all interfaces you use for sniffing
-5. [Set IRQ affinity](https://github.com/perdisci/amico/blob/dev/util/set_nic_irq_smp_affinity.sh) for all your sniffing interfaces (you will need to find the IRQ number for each of your interfaces, and modify the example script)
+4. [Turn offload off](https://github.com/perdisci/amico/blob/dev/file_dump/util/turn_offload_off.sh) on all interfaces you use for sniffing
+5. [Set IRQ affinity](https://github.com/perdisci/amico/blob/dev/file_dump/util/set_nic_irq_smp_affinity.sh) for all your sniffing interfaces (you will need to find the IRQ number for each of your interfaces, and modify the example script)
 6. Compile `file_dump` with the PF_RING-aware libpcap library included in the [PF_RING package](http://packages.ntop.org/) (make sure the `-L` parameter in the [Makefile](https://github.com/perdisci/amico/blob/dev/file_dump/Makefile) points to the dir where the PF_RING-aware libpcap is located)
 7. Start a `file_dump` sniffing/file-reconstruction process (see [instructions](https://github.com/perdisci/amico/wiki/file_dump-Module)) on each of the sniffing interfaces
 8. [Set CPU affinity](https://github.com/perdisci/amico/blob/older_code/utils/set_filedump_cpu_affinity.sh) for the `file_dump` processes 
