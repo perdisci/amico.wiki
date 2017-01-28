@@ -1,4 +1,4 @@
-Using the `experimental` branch code, AMICO can capture and classify other file types, besides Windows PE files, such as APKs, for example. To this end, you need to use `start_file_dump.py` instead of `start_pe_dump.py`.
+Using the `dev` branch code, AMICO can capture and classify other file types, besides Windows PE files, such as APKs, for example. To this end, you need to use `start_file_dump.py` instead of `start_pe_dump.py`.
 
 Also, in `start_file_dump.py`, replace the following line
 
