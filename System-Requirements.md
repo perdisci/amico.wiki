@@ -1,17 +1,27 @@
-We tested AMICO on **Debian Squeeze, Wheezy and Ubuntu 12.04**.
+Example system configuration:
+
+  * 12-16 CPU cores (e.g., Intel Xeon E5-2687W v4 3.0GHz,30M Cache,9.60GT/s QPI,Turbo,HT,12C/24T)
+  * 16 GB of RAM
+  * Management interface: Intel or Broadcom 1Gbps NIC
+  * Traffic mirroring interface: Intel 10Gbps NIC (e.g., Intel X520 DP 10Gb DA/SFP+ or X710 Dual Port 10Gb, SFP+)
+  * 4TB of storage (e.g., 7.2K RPM SATA HD)
+  * Linux OS (e.g., Ubuntu Server with Linux Kernel 4.4.0)
+  * PF_RING with Intel ixgbe_zc driver
+
+We tested AMICO on **Debian and Ubuntu **.
 The following packages and libraries are needed for all modules to work properly:
 
   * libpcap0.8-dev (or later)
-  * python 2.6 (or later; will probably _not_ work with python 3)
+  * python 2.7 (will probably _not_ work with python 3)
   * libbind-dev
-  * ethtool 2.6.34 (or later)
-  * PostgreSQL 8.4.9 (or later)
-  * python-psycopg2 (version 2.4.2 or later)
+  * ethtool
+  * PostgreSQL
+  * python-psycopg2
   * python-socksipy
   * python-simplejson
   * python-numpy
   * python-pandas (use pip to upgrade to the latest available version)
-  * sun-java6-jre (or later; needed to run the Weka-based provenance classifier; openjdk-7-jre also works)
+  * openjdk JRE 
   * Weka (available from http://www.cs.waikato.ac.nz/ml/weka/downloading.html)
   * dig - DNS lookup utility (this should be installed by default, but it's better to double check)
 
