@@ -1,6 +1,6 @@
 Example system configuration:
 
-  * 12-16 CPU cores (e.g., Intel Xeon E5-2687W v4 3.0GHz,30M Cache,9.60GT/s QPI,Turbo,HT,12C/24T)
+  * 12+ CPU cores (e.g., Intel Xeon E5-2687W v4 3.0GHz,30M Cache,9.60GT/s QPI,Turbo,HT,12C/24T)
   * 16 GB of RAM
   * Management interface: Intel or Broadcom 1Gbps NIC
   * Traffic mirroring interface: Intel 10Gbps NIC (e.g., Intel X520 DP 10Gb DA/SFP+ or X710 Dual Port 10Gb, SFP+)
