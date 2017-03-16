@@ -1,4 +1,4 @@
-These are the steps we use to tune the system for better packet capture, which in our experience dramatically decrease packet loss (using this [example deployment](https://github.com/perdisci/amico/wiki/Deployment-Example), we are able to significantly lower packet loss for traffic between 3.5Gbps to 4.5Gbps without using PF\_RING).
+These are the steps we use to tune the system for better packet capture, which in our experience dramatically decrease packet loss (see also these [example deployments](https://github.com/perdisci/amico/wiki/Deployment-Example)).
 
 
 # Optimization Steps #
