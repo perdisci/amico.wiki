@@ -3,7 +3,7 @@ These are the steps we use to tune the system for better packet capture, which i
 
 # Optimization Steps #
 
-Follow these steps (tested on Debian Wheezy running on a Dell PowerEdge with 16 CPU cores):
+Follow these steps (tested on Ubuntu Server and Debian running on a Dell PowerEdge and Intel 1Gbps and 10Gbps cards):
   * Turn network offloading off. You can use our script [turn\_offload\_off.sh](https://github.com/perdisci/amico/tree/dev/file_dump/util) (see also [Wireshark Capture Setup](http://wiki.wireshark.org/CaptureSetup/Offloading))
   * Set IRQ affinity for each of your NICs and possible Rx queues per NIC. You can use [set\_nic\_irq\_smp\_affinity.sh](https://github.com/perdisci/amico/tree/dev/file_dump/util)
   * Pin each `file_dump` process to a different CPU. For this you can use [set\_cpu\_affinity.sh](https://github.com/perdisci/amico/tree/dev/file_dump/util)
