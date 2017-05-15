@@ -25,13 +25,16 @@ SELECT * FROM amico_summary WHERE host LIKE 'net.cloudfront.%' AND
 
 ```
 CREATE VIEW amico_details AS 
-   (SELECT DISTINCT timestamp,md5,host,url,client,server,file_size AS size,score,
+   (SELECT DISTINCT dump_id,timestamp,md5,host,url,client,server,file_size AS size,file_type AS type,score,
        MAX(trusted_av_labels) AS tavs,MAX(num_av_labels) AS avs,
        corrupt,MAX(DATE(query_time)) AS vt_query 
     FROM pe_dumps JOIN amico_scores USING(dump_id) 
        LEFT JOIN virus_total_scans USING(md5) 
-    GROUP BY timestamp,md5,host,url,client,server,size,score,corrupt 
+    GROUP BY dump_id,timestamp,md5,host,url,client,server,size,type,score,corrupt 
     ORDER BY timestamp DESC);
+
+SELECT dump_id,timestamp,md5,host,client,server,type,score,tavs,avs,corrupt,vt_query 
+    FROM amico_details WHERE timestamp >= '20170401' AND score>=0;
 
 SELECT timestamp,md5,host,URL FROM amico_details 
     WHERE SUBSTRING(server::VARCHAR, '^[0-9]{1,3}\.[0-9]{1,3}') IN
