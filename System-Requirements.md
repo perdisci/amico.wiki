@@ -33,9 +33,9 @@ wget http://prdownloads.sourceforge.net/weka/weka-3-6-13.zip
 unzip weka-3-6-13.zip
 ```
 
-For **RedHat** users (based on feedback from Jesse Bowling):
+For **RedHat** and **CentOS** users:
 
-it seems that installing `python-socksipy` may be problematic for some versions of RH Linux. If that's the case, you can use the following workaround:
+installing `python-socksipy` may be problematic for some versions of RH and CentOS Linux. If that's the case, you can use the following workaround:
 
   1. go to the `amico_scripts` directory
   1. edit `util.py` and `ip2asn.py` and comment out `import socks`
