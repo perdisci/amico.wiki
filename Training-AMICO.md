@@ -6,7 +6,7 @@ Notice, however, that until several download events have been collected (during 
 
 At the same time, once you have collected a good number of labeled download events, you may want to re-train the detection model to better tailor it to your own network environment, by following these steps:
 
-  1. Set Database config parameters in `config.py`. See [Setup](https://code.google.com/p/amico/wiki/Setup) for more information
+  1. Set Database config parameters in `config.py`. See [Setup](https://github.com/perdisci/amico/wiki/System-Setup) for more information
   1. Set the `training_start_date` and `training_days` parameters in `training_config.py`.
   1. Make sure you have enough training data.
   * We recommend collecting a sizable number of **labeled download events** before performing the training of the classifier (we automatically query VirusTotal to collect some ground truth). For example, we trained our classifier after collecting approximately 16,000 benign and 1,300 malware download instances. Until you collect enough samples, it may be better to use the default classifier model that comes with our current release of AMICO.
