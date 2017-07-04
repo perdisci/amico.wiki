@@ -4,4 +4,4 @@
 
 **Q. I am trying to test AMICO and see that there are no downloads captured by AMICO when "manual" mode is set.**
 
-**A.** When you are testing with "manual" mode, please make sure that AMICO program is run on a different machine from the machine that simulates a user in the network. Then, set `manual_download_ip` in `file_dump/config.py` to the machine that is running AMICO in order to tell AMICO to ignore the "manual" dumps and prevent infinite download loops. But, for this to happen, the "test client" (that simulates a user) and "AMICO" should be running on different machines. 
+**A.** When you are testing with "manual" mode, please make sure that AMICO program is run on a different machine from the machine that simulates a user in the network. Then, set `manual_download_ip` in `file_dump/config.py` to the machine that is running AMICO in order to tell AMICO to ignore the "manual" dumps. This helps to prevent infinite download loops. But, for this to happen, the "test client" (that simulates a user) and "AMICO" should be running on different machines. 
