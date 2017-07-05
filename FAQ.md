@@ -9,10 +9,10 @@
 ### Testing 
 **Q. I am trying to test AMICO and see that there are no downloads captured by AMICO when "manual" mode is set.**
 
-**A.** When you are testing with "manual" mode, please make sure that AMICO program is run on a different machine from the machine that simulates a user in the network. Then, set `manual_download_ip` in `file_dump/config.py` to the machine that is running AMICO in order to tell AMICO to ignore the "manual" dumps. This helps to prevent infinite download loops. But, for this to happen, the "test client" (that simulates a user) and "AMICO" should be running on different machines. 
+**A:** When you are testing with "manual" mode, please make sure that AMICO program is run on a different machine from the machine that simulates a user in the network. Then, set `manual_download_ip` in `file_dump/config.py` to the machine that is running AMICO in order to tell AMICO to ignore the "manual" dumps. This helps to prevent infinite download loops. But, for this to happen, the "test client" (that simulates a user) and "AMICO" should be running on different machines. 
 
 **Q. I am trying to test AMICO and see that some of the captured files have not been sent to Virus Total (i.e. some file hashes are missing from the virus_total_submissions table).**
 
-**A.** AMICO sends all the files that have been captured the previous day after midnight the next day. So, please make sure to let AMICO run for a day more after the last download has been made in order to ensure all files have been submitted to Virus Total for scanning (or re-scanning when appropriate).
+**A:** AMICO sends all the files that have been captured the previous day after midnight the next day. So, please make sure to let AMICO run for a day more after the last download has been made in order to ensure all files have been submitted to Virus Total for scanning (or re-scanning when appropriate).
 
 
