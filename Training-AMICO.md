@@ -1,6 +1,8 @@
+**NOTE**: AMICO is a malware detection tool that is based on a supervised learning approach. Hence, it needs a model (i.e. a classifier) that has been built before in order to start classifying. The steps given here are for training (i.e. building) a new classifier of your own. However, it can potentially take several days to build such a model. (it requires a bootstrap phase plus a few training days as can be seen below). But, until then, you can still make AMICO detect malware downloads in your network by using the **default provenance classifier** that it ships with. Although not as ideal as training (i.e. building) you own classifier, the default classifier allows you to start getting malicious downloads from the first day of deploying AMICO. In order to use the default classifier, make sure that the `model` variable in `config.py` is equal to `"models/default.model"` as is the default.
+
 **Steps for training the provenance classifier:**
 
-First, notice that **AMICO ships with a default provenance classifier**. This means that you can immediately start using AMICO.
+First, notice that **AMICO ships with a default provenance classifier**. This means that you can immediately start using AMICO. 
 
 Notice, however, that until several download events have been collected (during what we call the "bootstrap" phase) and labeled in the download history database, you should expect AMICO to produce false positives. The classifier should start working better once historic download events have been collected during this "bootstrap" time period.
 
