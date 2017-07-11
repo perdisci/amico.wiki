@@ -1,4 +1,5 @@
-These are some quick guidelines on how to start Amico after a reboot:
+These are some quick guidelines on how to start Amico after a reboot.
+Notice that some minor changes may be needed to adapt these steps and parameter values to your own system configuration.
 
 * Just to be sure, remove kernel modules (if present) and kill `irqbalance`
 
